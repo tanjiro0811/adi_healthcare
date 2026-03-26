@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logging Out - SPOC Healthcare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .logout-message {
+            text-align: center;
+        }
+        .redirecting {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-message">
+        <h1>Logging Out...</h1>
+        <p>You have been successfully logged out.</p>
+        <p class="redirecting">Redirecting to the home page...</p>
+    </div>
+
+    <script>
+        // Redirect to the home page after a short delay
+        setTimeout(function() {
+            window.location.href = "{{ url_for('home') }}"; // Changed to point to the home page
+        }, 2000); // 2 seconds delay
+    </script>
+</body>
+</html>
+

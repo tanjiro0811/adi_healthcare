@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Booking</title>
+    <style>
+        /* === RESET & BASE STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://hrsoftbd.com/assets/servicePhoto/onlinedoctor_20221117111818.gif');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* === CONTAINER LAYOUT === */
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 600px; /* Adjusted for better centering */
+            width: 100%;
+            display: flex;
+            flex-direction: column; /* Changed to column for vertical layout */
+            padding: 20px;
+        }
+
+        /* === LEFT SECTION (WELCOME) === */
+        .info-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .info-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* === RIGHT SECTION (FORM) === */
+        .form-section {
+            padding: 20px;
+            background: #f9f9f9; /* Light background for contrast */
+            display: flex;
+            flex-direction: column; /* Ensure vertical layout */
+            align-items: center; /* Center align items */
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: #333;
+            font-size: 2.5rem; /* Increased font size */
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1.2rem; /* Increased font size */
+        }
+
+        /* === FORM ELEMENTS === */
+        .form-group {
+            margin-bottom: 20px;
+            width: 100%; /* Full width for form groups */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+            font-size: 1.2rem; /* Increased font size */
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1.2rem; /* Increased font size */
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.5rem; /* Increased font size */
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-back {
+            width: 100%;
+            padding: 12px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem; /* Increased font size */
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-back:hover {
+            background: #5a6268;
+            transform: translateY(-1px);
+        }
+
+        /* === MESSAGES === */
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            border-color: #dc3545 !important;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .container {
+                max-width: 90%; /* Adjusted for better mobile view */
+            }
+            
+            .info-section {
+                padding: 30px;
+                text-align: center;
+            }
+            
+            .info-section h1 {
+                font-size: 2rem;
+            }
+            
+            .form-header h2 {
+                font-size: 2rem; /* Adjusted for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- === MAIN CONTAINER === -->
+    <div class="container">
+        <!-- === LEFT SECTION: WELCOME === -->
+        <div class="info-section">
+            <div class="info-content">
+                <h1>Welcome to 2025  Healthcare App . All rights reserved.</h1>
+                <p>We're here to serve you with excellence and care.</p>
+            </div>
+        </div>
+        
+        <!-- === RIGHT SECTION: BOOKING FORM === -->
+        <div class="form-section">
+            <!-- Form Header -->
+            <div class="form-header">
+                <h2>Book Your Appointment</h2>
+                <p>Fill out the form below to book your appointment</p>
+            </div>
+            
+            <!-- Booking Form -->
+            <form id="appointmentForm">
+                <!-- PERSONAL INFORMATION -->
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                    <div class="error-message" id="firstNameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                    <div class="error-message" id="lastNameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                    <div class="error-message" id="phoneError"></div>
+                </div>
+                
+                <!-- APPOINTMENT DETAILS -->
+                <div class="form-group">
+                    <label for="service">Service Type</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select Service</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="checkup">Check-up</option>
+                        <option value="treatment">Treatment</option>
+                        <option value="followup">Follow-up</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div class="error-message" id="serviceError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" name="date" required>
+                    <div class="error-message" id="dateError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="time">Preferred Time</label>
+                    <select id="time" name="time" required>
+                        <option value="">Select Time</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">01:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                        <option value="17:00">05:00 PM</option>
+                    </select>
+                    <div class="error-message" id="timeError"></div>
+                </div>
+                
+                <!-- ADDITIONAL NOTES -->
+                <div class="form-group">
+                    <label for="notes">Additional Notes (Optional)</label>
+                    <textarea id="notes" name="notes" placeholder="Please provide any additional information or special requests..."></textarea>
+                </div>
+                
+                <!-- FORM ACTIONS -->
+                <button type="submit" class="btn">Book Appointment</button>
+                <button type="button" class="btn-back" onclick="window.history.back()">Back</button>
+                
+                <!-- SUCCESS MESSAGE -->
+                <div class="success-message" id="successMessage">
+                    <strong>Success!</strong> Your appointment has been booked successfully. We'll contact you shortly to confirm the details.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // === INITIALIZATION === 
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+
+        // Store appointments in memory
+        let appointments = [];
+
+        // === FORM VALIDATION & SUBMISSION ===
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            clearErrors();
+            
+            // Validate form
+            let isValid = true;
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Collect form data
+            for (let [key, value] of formData.entries()) {
+                data[key] = value.trim();
+            }
+            
+            // === VALIDATION RULES ===
+            // Personal Information Validation
+            if (!data.firstName || data.firstName.length < 2) {
+                showError('firstName', 'First name must be at least 2 characters long');
+                isValid = false;
+            }
+            
+            if (!data.lastName || data.lastName.length < 2) {
+                showError('lastName', 'Last name must be at least 2 characters long');
+                isValid = false;
+            }
+            
+            if (!data.email || !isValidEmail(data.email)) {
+                showError('email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            if (!data.phone || !isValidPhone(data.phone)) {
+                showError('phone', 'Please enter a valid phone number');
+                isValid = false;
+            }
+            
+            // Appointment Details Validation
+            if (!data.service) {
+                showError('service', 'Please select a service type');
+                isValid = false;
+            }
+            
+            if (!data.date) {
+                showError('date', 'Please select a date');
+                isValid = false;
+            } else if (new Date(data.date) < new Date(today)) {
+                showError('date', 'Please select a future date');
+                isValid = false;
+            }
+            
+            if (!data.time) {
+                showError('time', 'Please select a time');
+                isValid = false;
+            }
+            
+            // Check for duplicate appointments
+            if (isValid && isDuplicateAppointment(data)) {
+                showError('date', 'This time slot is already booked');
+                showError('time', 'Please choose a different time');
+                isValid = false;
+            }
+            
+            // === FORM SUBMISSION ===
+            if (isValid) {
+                // Add appointment to storage
+                appointments.push({
+                    id: Date.now(),
+                    ...data,
+                    createdAt: new Date().toISOString()
+                });
+                
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Reset form
+                this.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+                
+                console.log('Appointment booked:', data);
+            }
+        });
+        
+        // === HELPER FUNCTIONS ===
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            
+            field.classList.add('error');
+            errorDiv.textContent = message;
+        }
+        
+        function clearErrors() {
+            const fields = document.querySelectorAll('.error');
+            const errors = document.querySelectorAll('.error-message');
+            
+            fields.forEach(field => field.classList.remove('error'));
+            errors.forEach(error => error.textContent = '');
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function isValidPhone(phone) {
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
+        }
+        
+        function isDuplicateAppointment(newAppointment) {
+            return appointments.some(appointment => 
+                appointment.date === newAppointment.date && 
+                appointment.time === newAppointment.time
+            );
+        }
+        
+        // === MOBILE OPTIMIZATION ===
+        // Add smooth scroll effect for mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    setTimeout(() => {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

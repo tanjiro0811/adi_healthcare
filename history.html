@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SPOC Healthcare Emergency - Patient History</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<link rel="stylesheet" href="/static/css/styles.css" />
+<style>
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  h1 {
+    text-align: center;
+    font-weight: 800;
+    color: #5b21b6;
+    margin-bottom: 32px;
+  }
+  /* Table styling with columns as data fields and rows as patient names */
+  table.patient-history {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(255 255 255 / 0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.35);
+    color: #ede9fe;
+  }
+  table.patient-history thead {
+    background-color: #7c3aed;
+    color: white;
+  }
+  table.patient-history th,
+  table.patient-history td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255 255 255 / 0.1);
+    font-weight: 600;
+  }
+  table.patient-history tbody tr:hover,
+  table.patient-history tbody tr:focus-within {
+    background-color: #a78bfa55;
+    outline: none;
+  }
+  /* Vertical header cells (patient names) rotate text in first column */
+  table.patient-history tbody th {
+    background-color: #6b21a8;
+    color: white;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 20px 10px;
+    font-weight: 700;
+    user-select: none;
+    white-space: nowrap;
+  }
+  /* Responsive for smaller screens: stack layout */
+  @media (max-width: 768px) {
+    table.patient-history,
+    table.patient-history thead,
+    table.patient-history tbody,
+    table.patient-history th,
+    table.patient-history td,
+    table.patient-history tr {
+      display: block;
+    }
+    table.patient-history thead tr {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+    }
+    table.patient-history tbody tr {
+      margin-bottom: 32px;
+      background-color: rgba(124, 58, 237, 0.15);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.2);
+      padding: 16px;
+    }
+    table.patient-history tbody th {
+      writing-mode: horizontal-tb;
+      transform: none;
+      background-color: transparent;
+      color: #7c3aed;
+      padding: 0 0 8px 0;
+      font-weight: 700;
+    }
+    table.patient-history tbody td {
+      padding-left: 50%;
+      text-align: right;
+      position: relative;
+      border-bottom: none;
+    }
+    table.patient-history tbody td::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      width: 45%;
+      padding-left: 15px;
+      font-weight: 700;
+      color: #a78bfa;
+      white-space: nowrap;
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body class="history">
+<header>
+  <div class="container">
+    <nav role="navigation" aria-label="Primary">
+      <a href= class="logo" tabindex="0">SPOC Healthcare</a>
+      <div class="nav-links">
+        <a href= "{{ url_for('index')}}";>Home</a>
+        <a href= "{{ url_for('emergency')}}";>Emergency</a>
+        <a href= class="active" aria-current="page">Patient History</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Patient History</h1>
+  <table class="patient-history" role="table" aria-label="Patient history data">
+    <thead>
+      <tr>
+        <th scope="col">Patient Name</th>
+        <th scope="col">Symptoms/Issue</th>
+        <th scope="col">Doctor(s) Met</th>
+        <th scope="col">Specialty</th>
+        <th scope="col">Date &amp; Time</th>
+        <th scope="col">Additional Notes</th>
+      </tr>
+    </thead>
+    <tbody id="history-tbody">
+      <!-- Backend will dynamically insert patient rows here -->
+    </tbody>
+  </table>
+</main>
+<footer>
+  &copy; 2024 SPOC Healthcare Emergency. All rights reserved.
+</footer>
+</body>
+</html>

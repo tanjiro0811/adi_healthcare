@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Hospitals Directory - Bangalore Region</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2rem 0;
+            border: 2px solid #4f46e5;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-weight: 700;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+        }
+        tr:hover td {
+            background-color: #f1f5f9;
+            transform: scale(1.01);
+            transition: all 0.2s ease;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .search-bar {
+            margin-bottom: 16px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        .hospital-row {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .hospital-row:hover {
+            background-color: #f8fafc;
+        }
+        .booking-btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .booking-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        .header-title {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+            th, td {
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold header-title mb-4">🏥 24/7 Hospitals Directory</h1>
+            <p class="text-xl text-gray-600">Bangalore & Nearby Areas</p>
+            <p class="text-gray-500 mt-2">Emergency services with qualified doctors available 24/7</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="search-bar">
+                <input type="text" id="searchInput" onkeyup="filterHospitals()" 
+                       placeholder="🔍 Search hospitals..." class="search-input" />
+            </div>
+            <div class="search-bar">
+                <input type="text" id="locationInput" onkeyup="filterByLocation()" 
+                       placeholder="📍 Search by location..." class="search-input" />
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="overflow-x-auto">
+                <table id="hospitalsTable">
+                    <thead>
+                        <tr>
+                            <th>🏥 Hospital Name</th>
+                            <th>📍 Location</th>
+                            <th>👨‍⚕️ Available Doctors</th>
+                            <th>⚡ Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr class="hospital-row">
+                            <td><strong>Apollo Hospitals</strong></td>
+                            <td>Jayanagar</td>
+                            <td>Dr. Prathima Reddy</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Apollo Hospitals')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Suguna Hospital</strong></td>
+                            <td>Kengeri</td>
+                            <td>Dr. Prajwal K</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Suguna Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>SPARSH Hospital</strong></td>
+                            <td>Bangalore</td>
+                            <td>Dr. Sharan Shivaraj Patil</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('SPARSH Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Aster CMI Hospital</strong></td>
+                            <td>Hebbal</td>
+                            <td>Dr. Ravi Kumar</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Aster CMI Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Fortis Hospital</strong></td>
+                            <td>Bannerghatta Road</td>
+                            <td>Dr. Suresh Kumar</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Fortis Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Manipal Hospital</strong></td>
+                            <td>Old Airport Road</td>
+                            <td>Dr. Anjali Rao</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Manipal Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Columbia Asia Hospital</strong></td>
+                            <td>Hebbal</td>
+                            <td>Dr. Nitin Sharma</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Columbia Asia Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Motherhood Hospital</strong></td>
+                            <td>Indiranagar</td>
+                            <td>Dr. Neha Gupta</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Motherhood Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Cloudnine Hospital</strong></td>
+                            <td>Jayanagar</td>
+                            <td>Dr. Ramesh Bhat</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Cloudnine Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>HCG Cancer Hospital</strong></td>
+                            <td>Hebbal</td>
+                            <td>Dr. Shashank Shetty</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('HCG Cancer Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Vijaya Hospital</strong></td>
+                            <td>Jayanagar</td>
+                            <td>Dr. Suresh B</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Vijaya Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>St Johns Medical College Hospital</strong></td>
+                            <td>Koramangala</td>
+                            <td>Dr. Raghavendra K</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('St Johns Medical College Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Care Hospital</strong></td>
+                            <td>Shivajinagar</td>
+                            <td>Dr. Anil Kumar</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Care Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Narayana Health</strong></td>
+                            <td>Multiple Locations</td>
+                            <td>Various Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Narayana Health')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Ramaiah Memorial Hospital</strong></td>
+                            <td>MS Ramaiah Nagar</td>
+                            <td>Dr. Sandeep Reddy</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Ramaiah Memorial Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Narayana Nethralaya</strong></td>
+                            <td>Bangalore</td>
+                            <td>Ophthalmologists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Narayana Nethralaya')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Koshys Hospital</strong></td>
+                            <td>Indiranagar</td>
+                            <td>Dr. Ramesh K</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Koshys Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Shree Chandramouleshwara Hospital</strong></td>
+                            <td>Basavanagudi</td>
+                            <td>Dr. Prakash S</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Shree Chandramouleshwara Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Vivekananda Hospital</strong></td>
+                            <td>Jayanagar</td>
+                            <td>Dr. Raghavendra K</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Vivekananda Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Shree Vishwanath Hospital</strong></td>
+                            <td>BTM Layout</td>
+                            <td>Dr. Anil Kumar</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Shree Vishwanath Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Bangalore Baptist Hospital</strong></td>
+                            <td>Hebbal</td>
+                            <td>Dr. Sarah Johnson</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Bangalore Baptist Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Sakra World Hospital</strong></td>
+                            <td>Marathahalli</td>
+                            <td>Dr. Pradeep Kumar</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Sakra World Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>BGS Gleneagles Global Hospital</strong></td>
+                            <td>Kengeri</td>
+                            <td>Dr. Rajesh Nair</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('BGS Gleneagles Global Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Sagar Hospital</strong></td>
+                            <td>Banashankari</td>
+                            <td>Dr. Mohan Rao</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Sagar Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Vydehi Institute of Medical Sciences</strong></td>
+                            <td>Whitefield</td>
+                            <td>Dr. Venkatesh Reddy</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Vydehi Institute of Medical Sciences')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Bowring & Lady Curzon Hospital</strong></td>
+                            <td>Shivajinagar</td>
+                            <td>Dr. Government Doctors</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Bowring & Lady Curzon Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Victoria Hospital</strong></td>
+                            <td>Fort</td>
+                            <td>Dr. Various Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Victoria Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Rajarajeshwari Medical College Hospital</strong></td>
+                            <td>Kambipura</td>
+                            <td>Dr. Academic Staff</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Rajarajeshwari Medical College Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Hosmat Hospital</strong></td>
+                            <td>Magadi Road</td>
+                            <td>Dr. Orthopedic Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Hosmat Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Chinmaya Mission Hospital</strong></td>
+                            <td>Indiranagar</td>
+                            <td>Dr. Spiritual Care Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Chinmaya Mission Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Mallige Medical Centre</strong></td>
+                            <td>Marathahalli</td>
+                            <td>Dr. Mallige Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Mallige Medical Centre')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Bhagawan Mahaveer Jain Hospital</strong></td>
+                            <td>Millers Road</td>
+                            <td>Dr. Jain Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Bhagawan Mahaveer Jain Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Prakriya Hospital</strong></td>
+                            <td>Whitefield</td>
+                            <td>Dr. Holistic Care Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Prakriya Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Shree Surana Hospital</strong></td>
+                            <td>Koramangala</td>
+                            <td>Dr. Surana Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Shree Surana Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Malabar Hospital</strong></td>
+                            <td>Malleshwaram</td>
+                            <td>Dr. Malabar Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Malabar Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Sapthagiri Hospital</strong></td>
+                            <td>Hesaraghatta</td>
+                            <td>Dr. Sapthagiri Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Sapthagiri Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Neuro Hospital</strong></td>
+                            <td>Jayanagar</td>
+                            <td>Dr. Neurological Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Neuro Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Kanva Hospital</strong></td>
+                            <td>Basavanagudi</td>
+                            <td>Dr. Kanva Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Kanva Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Anand Hospital</strong></td>
+                            <td>Hebbal</td>
+                            <td>Dr. Anand Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Anand Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Sarvodaya Hospital</strong></td>
+                            <td>Seshadripuram</td>
+                            <td>Dr. Sarvodaya Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Sarvodaya Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Sita Bhateja Speciality Hospital</strong></td>
+                            <td>Banashankari</td>
+                            <td>Dr. Sita Bhateja</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Sita Bhateja Speciality Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Shushrusha Hospital</strong></td>
+                            <td>Dayanand Nagar</td>
+                            <td>Dr. Shushrusha Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Shushrusha Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Abhaya Hospital</strong></td>
+                            <td>Malleshwaram</td>
+                            <td>Dr. Abhaya Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Abhaya Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Kauvery Hospital</strong></td>
+                            <td>Electronic City</td>
+                            <td>Dr. Kauvery Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Kauvery Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Jeevan Jyoti Hospital</strong></td>
+                            <td>Rajajinagar</td>
+                            <td>Dr. Jeevan Jyoti Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Jeevan Jyoti Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Rangadore Memorial Hospital</strong></td>
+                            <td>Narayanapura</td>
+                            <td>Dr. Rangadore Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Rangadore Memorial Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Sheela Foam Hospital</strong></td>
+                            <td>Peenya</td>
+                            <td>Dr. Industrial Medicine</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Sheela Foam Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Arya Hospital</strong></td>
+                            <td>Vijayanagar</td>
+                            <td>Dr. Arya Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Arya Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Dhanvantri Hospital</strong></td>
+                            <td>Rajajinagar</td>
+                            <td>Dr. Dhanvantri Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Dhanvantri Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Bharath Hospital</strong></td>
+                            <td>Mysore Road</td>
+                            <td>Dr. Bharath Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Bharath Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Venkateshwar Hospital</strong></td>
+                            <td>Yelahanka</td>
+                            <td>Dr. Venkateshwar Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Venkateshwar Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Ashwini Hospital</strong></td>
+                            <td>Davangere</td>
+                            <td>Dr. Ashwini Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Ashwini Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Brindavan Hospital</strong></td>
+                            <td>Tumkur</td>
+                            <td>Dr. Brindavan Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Brindavan Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Lakshmi Hospital</strong></td>
+                            <td>Chickballapur</td>
+                            <td>Dr. Lakshmi Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Lakshmi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Shanthi Hospital</strong></td>
+                            <td>Kolar</td>
+                            <td>Dr. Shanthi Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Shanthi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Navya Hospital</strong></td>
+                            <td>Doddaballapur</td>
+                            <td>Dr. Navya Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Navya Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Sumathi Hospital</strong></td>
+                            <td>Banashankari</td>
+                            <td>Dr. Sumathi Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Sumathi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Priya Hospital</strong></td>
+                            <td>Jayanagar</td>
+                            <td>Dr. Priya Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Priya Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Devi Hospital</strong></td>
+                            <td>Vijayanagar</td>
+                            <td>Dr. Devi Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Devi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Kamakshi Hospital</strong></td>
+                            <td>Malleshwaram</td>
+                            <td>Dr. Kamakshi Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Kamakshi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Rajiv Gandhi Hospital</strong></td>
+                            <td>Chamarajanagar</td>
+                            <td>Dr. Government Doctors</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Rajiv Gandhi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Gandhi Hospital</strong></td>
+                            <td>Mandya</td>
+                            <td>Dr. Gandhi Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Gandhi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Nehru Hospital</strong></td>
+                            <td>Hassan</td>
+                            <td>Dr. Nehru Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Nehru Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Indira Gandhi Hospital</strong></td>
+                            <td>Shimoga</td>
+                            <td>Dr. IG Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Indira Gandhi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Basaveshwara Hospital</strong></td>
+                            <td>Bagalkot</td>
+                            <td>Dr. Basaveshwara Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Basaveshwara Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Lingayat Hospital</strong></td>
+                            <td>Belgaum</td>
+                            <td>Dr. Lingayat Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Lingayat Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Shankar Hospital</strong></td>
+                            <td>Hubli</td>
+                            <td>Dr. Shankar Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Shankar Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Dharwad Hospital</strong></td>
+                            <td>Dharwad</td>
+                            <td>Dr. Dharwad Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Dharwad Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Apollo BGS Hospital</strong></td>
+                            <td>Mysore</td>
+                            <td>Dr. Apollo BGS Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Apollo BGS Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>JSS Hospital</strong></td>
+                            <td>Mysore</td>
+                            <td>Dr. JSS Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('JSS Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>KR Hospital</strong></td>
+                            <td>Mysore</td>
+                            <td>Dr. KR Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('KR Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Vikram Hospital</strong></td>
+                            <td>Mysore</td>
+                            <td>Dr. Vikram Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Vikram Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Cauvery Hospital</strong></td>
+                            <td>Mysore</td>
+                            <td>Dr. Cauvery Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Cauvery Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Preethi Hospital</strong></td>
+                            <td>Madikeri</td>
+                            <td>Dr. Preethi Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Preethi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Kodagu Hospital</strong></td>
+                            <td>Madikeri</td>
+                            <td>Dr. Kodagu Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Kodagu Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Chikmagalur Hospital</strong></td>
+                            <td>Chikmagalur</td>
+                            <td>Dr. Chikmagalur Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Chikmagalur Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Udupi Hospital</strong></td>
+                            <td>Udupi</td>
+                            <td>Dr. Udupi Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Udupi Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Manipal Hospital Udupi</strong></td>
+                            <td>Udupi</td>
+                            <td>Dr. Manipal Udupi Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Manipal Hospital Udupi')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Mangalore Hospital</strong></td>
+                            <td>Mangalore</td>
+                            <td>Dr. Mangalore Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Mangalore Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>AJ Hospital</strong></td>
+                            <td>Mangalore</td>
+                            <td>Dr. AJ Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('AJ Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>KMC Hospital</strong></td>
+                            <td>Mangalore</td>
+                            <td>Dr. KMC Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('KMC Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Highland Hospital</strong></td>
+                            <td>Mangalore</td>
+                            <td>Dr. Highland Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Highland Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Unity Hospital</strong></td>
+                            <td>Mangalore</td>
+                            <td>Dr. Unity Medical Team</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Unity Hospital')">Book Now</button></td>
+                        </tr>
+                        <tr class="hospital-row">
+                            <td><strong>Thumbay Hospital</strong></td>
+                            <td>Mangalore</td>
+                            <td>Dr. Thumbay Specialists</td>
+                            <td><button class="booking-btn" onclick="bookAppointment('Thumbay Hospital')">Book Now</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <p class="text-gray-600">
+                <strong>Emergency:</strong> Call 108 for immediate ambulance service
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function filterHospitals() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const table = document.getElementById('hospitalsTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                const td = tr[i].getElementsByTagName('td');
+                let found = false;
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j]) {
+                        const txtValue = td[j].textContent || td[j].innerText;
+                        if (txtValue.toLowerCase().indexOf(input) > -1) {
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                tr[i].style.display = found ? "" : "none";
+            }
+        }
+
+        function filterByLocation() {
+            const input = document.getElementById('locationInput').value.toLowerCase();
+            const table = document.getElementById('hospitalsTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                const td = tr[i].getElementsByTagName('td');
+                const area = td[1]; // Location is in the second column
+                if (area) {
+                    const areaValue = area.textContent || area.innerText;
+                    tr[i].style.display = areaValue.toLowerCase().indexOf(input) > -1 ? "" : "none";
+                }
+            }
+        }
+
+        function bookAppointment(hospitalName) {
+            // Redirect to appointment_booking.html with hospital name as a query parameter
+            window.location.href = `/appointment_booking?hospital=${encodeURIComponent(hospitalName)}`;
+        }
+    </script>
+</body>
+</html>

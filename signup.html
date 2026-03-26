@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Signup Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+      body {
+    background: 
+                url('https://i.pinimg.com/originals/4a/15/ed/4a15edb35cf850aadc8d2bab08b2d313.gif') center/cover no-repeat;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    font-family: sans-serif;
+}
+
+        .container {
+            background: rgba(20, 20, 20, 0.9);
+            border: 2px solid #00f7ff;
+            border-radius: 10px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00f7ff;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-box label {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid #00f7ff;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .input-box input:focus {
+            outline: none;
+            border-color: #ffb347;
+        }
+
+        .input-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .error {
+            font-size: 12px;
+            color: #ff4c4c;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            background: #00f7ff;
+            color: #000;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0ff;
+            box-shadow: 0 0 20px #00f7ff;
+        }
+
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .success-message {
+            color: #6bcf7f;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .button-container {
+            margin-top: 20px;
+        }
+
+        .access-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            color: #00f7ff;
+            text-decoration: none;
+            font-weight: 500;
+            border: 2px solid #00f7ff;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .access-btn:hover {
+            background: rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #00f7ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Create Account</h2>
+        <form id="signupForm" onsubmit="return handleSignup(event)">
+            <div class="input-box">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+                <div id="usernameError" class="error"></div>
+            </div>
+            <div class="input-box">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <div id="emailError" class="error"></div>
+            </div>
+            <div class="input-box">
+                <label for="password">Create Password</label>
+                <input type="password" id="password" placeholder="Create a strong password" required>
+                <div id="passwordError" class="error"></div>
+            </div>
+            <div class="input-box">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+                <div id="confirmPasswordError" class="error"></div>
+            </div>
+            <button type="submit" id="submitBtn">Sign Up</button>
+            <div id="signupSuccess" class="success-message hidden">Account created successfully! Logging you in...</div>
+        </form>
+        
+        <div class="button-container">
+            <a href="/login" class="access-btn">Login</a>
+        </div>
+    </div>
+
+    <script>
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            const usernameError = document.getElementById('usernameError');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            const signupSuccess = document.getElementById('signupSuccess');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Clear previous error messages
+            usernameError.textContent = '';
+            emailError.textContent = '';
+            passwordError.textContent = '';
+            confirmPasswordError.textContent = '';
+            signupSuccess.classList.add('hidden');
+
+            let hasError = false;
+
+            // Validate username
+            if (username.length < 3) {
+                usernameError.textContent = 'Username must be at least 3 characters long!';
+                hasError = true;
+            }
+
+            // Validate email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                emailError.textContent = 'Email is required!';
+                hasError = true;
+            } else if (!emailPattern.test(email)) {
+                emailError.textContent = 'Please enter a valid email address!';
+                hasError = true;
+            }
+
+            // Validate password
+            if (password.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters long!';
+                hasError = true;
+            }
+
+            // Validate password confirmation
+            if (password !== confirmPassword) {
+                confirmPasswordError.textContent = 'Passwords do not match!';
+                hasError = true;
+            }
+
+            if (hasError) {
+                return false;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span>Creating Account...';
+
+            try {
+                // Send data to server
+                const response = await fetch('/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: password,
+                        confirm_password: confirmPassword
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Success - show success message
+                    signupSuccess.classList.remove('hidden');
+                    signupSuccess.textContent = 'Account created successfully! Redirecting to login...';
+                    
+                    // Redirect to login page after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = result.redirect_url || '/login';
+                    }, 2000);
+                } else {
+                    // Handle server errors
+                    if (result.field && result.message) {
+                        const errorElement = document.getElementById(result.field + 'Error');
+                        if (errorElement) {
+                            errorElement.textContent = result.message;
+                        }
+                    } else {
+                        // General error
+                        usernameError.textContent = result.message || 'An error occurred. Please try again.';
+                    }
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                usernameError.textContent = 'Network error. Please check your connection and try again.';
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Sign Up';
+            }
+
+            return false;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Welcome Page</title>
+    <style>
+        body {
+            font-family: 'Orbitron', monospace;
+            background: url('https://i.pinimg.com/originals/00/f7/95/00f795b7d97bf213382e87252f13ce11.gif') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.6);
+        }
+
+        p {
+            font-size: 20px;
+            color: #ccc;
+            margin: 20px 0;
+        }
+
+        .button-container {
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            color: #00f7ff;
+            text-decoration: none;
+            font-weight: 500;
+            border: 2px solid #00f7ff;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Welcome to the Healthcare App!</h1>
+        <p>We are glad to have you here. Explore our features and enjoy your experience.</p>
+        <div class="button-container">
+            <a href="{{ url_for('home') }}" class="back-btn">ENTER</a>
+        </div>
+    </div>
+</body>
+</html>

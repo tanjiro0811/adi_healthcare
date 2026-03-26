@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SPOC Healthcare Emergency - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/styles.css"  >
+</head>
+<body class="index">
+    <header>
+        <div class="container">
+            <nav role="navigation" aria-label="Primary">
+              <a href="{{ url_for('index') }}" class="logo" tabindex="0">SPOC Healthcare</a>
+                <div class="nav-links">
+                    <a href="#" class="active" aria-current="page">Home</a>
+                    <a href="{{ url_for('feedback') }}" class="feedback-button" tabindex="0">Feedback</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <h1>Welcome to SPOC Healthcare Emergency</h1>
+        <section aria-labelledby="features-title" class="features-grid">
+            <a href="{{ url_for('emergency') }}" class="feature-card" tabindex="0">
+                <span class="feature-icon" aria-hidden="true">local_hospital</span>
+                <h3 class="feature-title">Emergency Reporting</h3>
+                <p class="feature-desc">Submit detailed and timely emergency patient data including symptoms and doctor consultations.</p>
+            </a>
+            <a href="{{ url_for('appointment_booking') }}" class="feature-card" tabindex="0">
+                <span class="feature-icon" aria-hidden="true">schedule</span>
+                <h3 class="feature-title">Appointment Tracking</h3>
+                <p class="feature-desc">Keep track of dates and times when patients met their doctors for efficient scheduling and follow-up.</p>
+            </a>
+            <a href="{{ url_for('history') }}" class="feature-card" tabindex="0">
+                <span class="feature-icon" aria-hidden="true">history_edu</span>
+                <h3 class="feature-title">Patient History</h3>
+                <p class="feature-desc">View and analyze patient visit history with detailed logs and notes for better medical insights.</p>
+            </a>
+            <a href="{{ url_for('patient') }}" class="feature-card" tabindex="0">
+                <span class="feature-icon" aria-hidden="true">history_edu</span>
+                <h3 class="feature-title">Enroll Patient</h3>
+                <p class="feature-desc">View and analyze patient visit history with detailed logs and notes for better medical insights.</p>
+            </a>
+        </section>
+    </main>
+    
+    <footer>
+        &copy; 2025 SPOC Healthcare Emergency. All rights reserved.
+    </footer>
+</body>
+</html>

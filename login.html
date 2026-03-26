@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: url('https://i.pinimg.com/originals/00/f7/95/00f795b7d97bf213382e87252f13ce11.gif') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(20, 20, 20, 0.9);
+            border: 2px solid #00f7ff;
+            border-radius: 10px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            position: relative;
+            text-align: center;
+        }
+
+        .robot-image {
+            width: 150px;
+            height: auto;
+            margin: 0 auto 20px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px #00f7ff);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-box label {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid #00f7ff;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .input-box input:focus {
+            outline: none;
+            border-color: #ffb347;
+        }
+
+        .error {
+            font-size: 12px;
+            color: #ff4c4c;
+            margin-top: 4px;
+        }
+
+        .success {
+            font-size: 12px;
+            color: #6bcf7f;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #00f7ff, #0ff);
+            color: #000;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            box-shadow: 0 0 20px #00f7ff;
+        }
+
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-top: 3px solid #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .button-container {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .access-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            color: #00f7ff;
+            text-decoration: none;
+            font-weight: 500;
+            border: 2px solid #00f7ff;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .access-btn:hover {
+            background: rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .demo-credentials {
+            background: rgba(255, 183, 71, 0.1);
+            border: 1px solid #ffb347;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #ffb347;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://cdn.dribbble.com/userupload/22323678/file/original-b23e8028923a2bbc45535ffaed0de554.gif" 
+             alt="3D Robot" class="robot-image" />      
+
+        <h2>Login Portal</h2>
+
+        <form id="loginForm" onsubmit="return validateForm(event)">
+            <div class="input-box">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter Username" required />
+                <div id="usernameError" class="error"></div>
+            </div>
+            <div class="input-box">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter Password" required />
+                <div id="passwordError" class="error"></div>
+            </div>
+            <button type="submit" id="loginBtn">
+                <div class="loading" id="loading"></div>
+                <span id="btnText">Login</span>
+            </button>
+            <div id="loginSuccess" class="success" style="display: none; margin-top: 10px;"></div>
+        </form>
+        
+        <div class="button-container">
+            <a href="{{ url_for('signup') }}" class="access-btn">Don't have an account? Sign Up</a>
+        </div>
+    </div>
+
+    <script>
+        async function validateForm(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const usernameError = document.getElementById("usernameError");
+            const passwordError = document.getElementById("passwordError");
+            const loading = document.getElementById("loading");
+            const btnText = document.getElementById("btnText");
+            const loginBtn = document.getElementById("loginBtn");
+            const loginSuccess = document.getElementById("loginSuccess");
+            
+            let valid = true;
+
+            // Clear previous messages
+            usernameError.textContent = "";
+            passwordError.textContent = "";
+            loginSuccess.style.display = "none";
+
+            // Basic validation
+            if (username === "") {
+                usernameError.textContent = "Username cannot be empty";
+                valid = false;
+            }
+
+            if (password === "") {
+                passwordError.textContent = "Password cannot be empty";
+                valid = false;
+            }
+
+            if (!valid) {
+                return false;
+            }
+
+            // Show loading state
+            loginBtn.disabled = true;
+            loading.style.display = "inline-block";
+            btnText.textContent = "Logging in...";
+
+            try {
+                // Try server authentication first
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    loginSuccess.textContent = result.message || "Login successful!";
+                    loginSuccess.style.display = "block";
+                    
+                    setTimeout(() => {
+                        window.location.href = result.redirect_url || "{{ url_for('index') }}";
+                    }, 1500);
+                } else {
+                    const result = await response.json();
+                    if (result.field === 'username') {
+                        usernameError.textContent = result.message || "Invalid username";
+                    } else if (result.field === 'password') {
+                        passwordError.textContent = result.message || "Invalid password";
+                    } else {
+                        usernameError.textContent = result.message || "Login failed";
+                    }
+                }
+            } catch (error) {
+                console.log('Server not available, using demo credentials');
+                
+                // Fallback to demo credentials when server is not available
+                if (username !== "12345") {
+                    usernameError.textContent = "Incorrect username (Demo: use '12345')";
+                    valid = false;
+                }
+
+                if (password !== "12345") {
+                    passwordError.textContent = "Incorrect password (Demo: use '12345')";
+                    valid = false;
+                }
+
+                if (valid) {
+                    loginSuccess.textContent = "Login successful!";
+                    loginSuccess.style.display = "block";
+                    
+                    setTimeout(() => {
+                        // In demo mode, show alert instead of redirect
+                        alert('Login successful! Redirecting to main page...');
+                        window.location.href = "{{ url_for('index') }}";
+                    }, 1500);
+                }
+            } finally {
+                // Reset button state
+                loginBtn.disabled = false;
+                loading.style.display = "none";
+                btnText.textContent = "Login";
+            }
+
+            return false;
+        }
+    </script>
+       <footer>
+            &copy; 2025  Healthcare App . All rights reserved.
+        </footer>
+</body>
+</html>
+</html>
+  

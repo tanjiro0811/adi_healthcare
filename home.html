@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Medical Portal</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: 
+                /* Dark blue base */
+                radial-gradient(circle at center, #0a0a2a 0%, #000011 100%),
+                /* ECG animation overlay */
+                url('https://www.apple.com/newsroom/in/images/environments/stores/Apple-Watch-ECG-app-091919_big.gif.large.gif') center/cover no-repeat;
+            background-blend-mode: screen;
+            color: #fff;
+            display: flex;
+            flex-direction: column; /* Use column layout */
+            min-height: 100vh; /* Ensure full height */
+        }
+
+        /* Scanner lines effect */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 1px,
+                    rgba(0, 247, 255, 0.05) 1px,
+                    rgba(0, 247, 255, 0.05) 2px
+                );
+            pointer-events: none;
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        /* Grid overlay */
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0, 247, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 247, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+        }
+
+        /* Main container */
+        .portal {
+            position: relative;
+            width: 90%;
+            max-width: 450px;
+            padding: 3rem 2.5rem;
+            background: rgba(10, 10, 30, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            box-shadow: 
+                0 0 30px rgba(0, 247, 255, 0.15),
+                0 0 60px rgba(0, 127, 255, 0.1),
+                inset 0 0 10px rgba(0, 247, 255, 0.2);
+            text-align: center;
+            z-index: 2;
+            transition: transform 0.3s ease;
+            margin: auto; /* Center the portal */
+        }
+
+        .portal:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Border animation */
+        .portal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(135deg, 
+                      rgba(0, 255, 247, 0.5) 0%, 
+                      rgba(140, 0, 255, 0.3) 50%, 
+                      rgba(255, 32, 248, 0.5) 100%);
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: -1;
+            animation: borderFlow 6s linear infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 200%; }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #00f7ff, #a945ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Button */
+        .access-btn, .signup-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            color: #00f7ff;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 2px solid #00f7ff;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin: 0.5rem 0; /* Add margin for spacing */
+        }
+
+        .access-btn:hover, .signup-btn:hover {
+            background: rgba(0, 247, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .access-btn::before,
+        .access-btn::after,
+        .signup-btn::before,
+        .signup-btn::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .access-btn::before {
+            top: -2px;
+            left: -2px;
+            border-top: 2px solid #00f7ff;
+            border-left: 2px solid #00f7ff;
+        }
+
+        .access-btn::after {
+            bottom: -2px;
+            right: -2px;
+            border-bottom: 2px solid #00f7ff;
+            border-right: 2px solid #00f7ff;
+        }
+
+        .signup-btn::before {
+            top: -2px;
+            left: -2px;
+            border-top: 2px solid #00f7ff;
+            border-left: 2px solid #00f7ff;
+        }
+
+        .signup-btn::after {
+            bottom: -2px;
+            right: -2px;
+            border-bottom: 2px solid #00f7ff;
+            border-right: 2px solid #00f7ff;
+        }
+
+        .access-btn:hover::before,
+        .access-btn:hover::after,
+        .signup-btn:hover::before,
+        .signup-btn:hover::after {
+            width: calc(100% + 4px);
+            height: calc(100% + 4px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #00f7ff;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: auto; /* Push footer to the bottom */
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .portal { padding: 2rem 1.5rem; }
+            .access-btn, .signup-btn { padding: 0.8rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="portal">
+        <h1>MEDICAL PORTAL</h1>
+        <p class="tagline">24/7 Emergency Access Interface</p>
+        <a href="{{ url_for('login') }}" class="access-btn">Login</a>
+        <a href="{{ url_for('signup') }}" class="signup-btn">Sign Up</a> <!-- Added Sign Up button -->
+    </div>
+    <footer>
+        &copy; 2025 Healthcare App. All rights reserved.
+    </footer>
+</body>
+</html>
